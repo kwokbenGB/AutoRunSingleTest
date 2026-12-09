@@ -1,0 +1,110 @@
+{
+  "images": {
+    "directory": "/home/cx-13/Desktop/oem",
+    "pattern": "*.img",
+    "command_suffix": ".img"
+  },
+  "flash": {
+    "ref2_ref3_load_address": "0x30200000",
+    "ref5_load_address": "0x2F300000",
+    "command_timeout": 120,
+    "command_interval": 5,
+    "mboot_ready_wait_seconds": 5,
+    "post_reset_wait_seconds":120,
+    "usb_start_ports": [1, 2, 3],
+    "ref5_4k_usb_start_ports": [0, 1, 2, 3],
+    "ref5_4k_command_prompt_regex": "(?m)=>\\s*$",
+    "ref5_4k_usb_start_retries": 3,
+    "usb_detection_regex": "(?i)\\b1\\s+Storage\\s+Device\\(s\\)\\s+found\\b",
+    "usb_no_storage_detection_regex": "(?i)\\b0\\s+Storage\\s+Device\\(s\\)\\s+found\\b",
+    "usb_device_detection_regex": "(?i)\\b1\\s+USB\\s+Device\\(s\\)\\s+found\\b"
+  },
+  "cts": {
+    "directory": "/home/cx-13/Desktop/XTS-R/CTS/android-cts-14_r13-linux_x86-arm/android-cts/tools",
+    "console": "bash ./cts-tradefed",
+    "command": "run cts -m CtsAbiOverrideHostTestCases -t android.abioverride.cts.AbiOverrideTest",
+    "prompt_regex": "(?m)cts-tf\\s*>\\s*",
+    "startup_timeout": 120,
+    "command_timeout": 86400,
+    "wait_for_result": true,
+    "results_dir": "/home/cx-13/Desktop/XTS-R/CTS/android-cts-14_r13-linux_x86-arm/android-cts/results",
+    "result_html_name": "test_result_failures_suite.html",
+    "result_zip_glob": "*.zip",
+    "result_timeout": 300,
+    "result_stability_seconds": 2
+  },
+  "gts": {
+    "directory": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R2(14-17)-15985168/android-gts/tools",
+    "console": "bash ./gts-tradefed",
+    "command": "run gts-variant",
+    "prompt_regex": "(?m)gts-tf\\s*>\\s*",
+    "startup_timeout": 120,
+    "command_timeout": 86400,
+    "wait_for_result": true,
+    "ape_api_key": "/home/cx-13/Desktop/XTS-R/GTS/gts-expressluck-tv.json",
+    "results_dir": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R2(14-17)-15985168/android-gts/results",
+    "result_html_name": "test_result_failures_suite.html",
+    "result_zip_glob": "*.zip",
+    "result_timeout": 300,
+    "result_stability_seconds": 2
+  },
+  "run": {
+    "max_retries": 5,
+    "failed_images_file": "failed_images.txt",
+    "progress_file": "logs/run_progress.json"
+  },
+  "archive": {
+    "root": "/home/cx-13/Desktop/SingleTest",
+    "device_info_json": "VbmetaDeviceInfo.deviceinfo.json"
+  },
+  "devices": [
+    {
+      "name": "tv-1",
+      "serial": {
+        "port": "/dev/ttyUSB1",
+        "baudrate": 115200,
+        "read_timeout": 0.1,
+        "mboot_timeout": 60,
+        "enter_interval": 0.05,
+        "mboot_prompt_regex": "(?m)^\\s*<<\\s*[^<>\\r\\n]+\\s*>>\\s*#\\s*$"
+      },
+      "device": {
+        "adb_serial": "F32E2D96D7EF08008C04",
+        "ref_override": "Ref5_4K",
+        "boot_timeout": 300,
+        "boot_poll_interval": 5,
+        "home_page": [
+          "com.mediatek.tv.oneworld.tvcenter",
+          "com.google.android.apps.tv.launcherx",
+          "com.google.android.tvlauncher"
+        ],
+        "home_page_timeout": 300,
+        "home_page_poll_interval": 5
+      }
+    },
+    {
+      "name": "tv-2",
+      "serial": {
+        "port": "/dev/ttyUSB3",
+	"baudrate": 115200,
+        "read_timeout": 0.1,
+        "mboot_timeout": 60,
+        "enter_interval": 0.05,
+        "mboot_prompt_regex": "(?m)^[^\\r\\n]*#\\s*$"
+      },
+      "device": {
+        "adb_serial": "5T9RT8Y951",
+        "ref_override": "Ref5_4K",
+        "boot_timeout": 300,
+        "boot_poll_interval": 5,
+        "home_page": [
+          "com.mediatek.tv.oneworld.tvcenter",
+          "com.google.android.apps.tv.launcherx",
+          "com.google.android.tvlauncher"
+        ],
+        "home_page_timeout": 300,
+        "home_page_poll_interval": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "version": 2,
+  "manifest": "853f1589ca30be01694249aaf4a9fdf1ff8dba8b4a5171a663a1c9cffa510e8f",
+  "rounds": [
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_AIWA_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "AIWA/AIWA_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Admiral_4K_ATV5C.img",
+        "status": "completed",
+        "fingerprint": "Admiral/Admiral_4K_ATV5C/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Admiral_4K_ATV5S.img",
+        "status": "completed",
+        "fingerprint": "Admiral/Admiral_4K_ATV5S/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_CDI_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "ContinentalEdison/CDI_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_COMPAQ_4K_ATV5C.img",
+        "status": "completed",
+        "fingerprint": "COMPAQ/COMPAQ_4K_ATV5C/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_COMPAQ_4K_ATV5N.img",
+        "status": "completed",
+        "fingerprint": "COMPAQ/COMPAQ_4K_ATV5N/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_COMPAQ_4K_ATV5S.img",
+        "status": "completed",
+        "fingerprint": "COMPAQ/COMPAQ_4K_ATV5S/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Caixun_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Caixun/Caixun_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Caixun_4K_ATV5M.img",
+        "status": "completed",
+        "fingerprint": "Caixun/Caixun_4K_ATV5M/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Caixun_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "Caixun/Caixun_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Caixun_4K_ATV5_2.img",
+        "status": "completed",
+        "fingerprint": "Caixun/Caixun_4K_ATV5_2/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Caixun_4K_SATV5.img",
+        "status": "completed",
+        "fingerprint": "Caixun/Caixun_4K_SATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_CrownMustang_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "CrownMustang/CrownMustang_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_DAWLANCE_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "DAWLANCE/DAWLANCE_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_DWSUMMUS_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "DWSUMMUS/DWSUMMUS_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Dreamstar_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Dreamstar/Dreamstar_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_FAMA_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "FAMA/FAMA_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_FUEGO_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "FUEGO/FUEGO_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_FU_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "FandU/FU_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Fobem_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "Fobem/Fobem_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_HP_4K_ATV5C.img",
+        "status": "completed",
+        "fingerprint": "HPHewlettPackard/HP_4K_ATV5C/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_HP_4K_ATV5N.img",
+        "status": "completed",
+        "fingerprint": "HPHewlettPackard/HP_4K_ATV5N/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_HP_4K_ATV5S.img",
+        "status": "completed",
+        "fingerprint": "HPHewlettPackard/HP_4K_ATV5S/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_HYUNDAI_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "HYUNDAI/HYUNDAI_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_IKON_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "IKON/IKON_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_INFINITON_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "INFINITON/INFINITON_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Impex_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Impex/Impex_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_JLC_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "JLCELECTRONICS/JLC_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_JVC_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "JVC/JVC_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_JVC_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "JVC/JVC_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_KANJI_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "KANJI/KANJI_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_KODAK_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "KODAK/KODAK_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_KODAK_4K_ATV5N.img",
+        "status": "completed",
+        "fingerprint": "KODAK/KODAK_4K_ATV5N/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_KODAK_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "KODAK/KODAK_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_KONVO_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "KONVO/KONVO_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_KYDOS_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "KYDOS/KYDOS_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_LENCO_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "LENCO/LENCO_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_LIGHTWAVE_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "LIGHTWAVE/LIGHTWAVE_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_MGS_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "MGS/MGS_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_MULTYNET_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "MULTYNET/MULTYNET_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Magnavox_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Magnavox/Magnavox_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Magnavox_4K_ATV5C.img",
+        "status": "completed",
+        "fingerprint": "Magnavox/Magnavox_4K_ATV5C/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Magnavox_4K_ATV5N.img",
+        "status": "completed",
+        "fingerprint": "Magnavox/Magnavox_4K_ATV5N/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Miray_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Miray/Miray_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Multi_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Multi/Multi_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_NEWAL_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "NEWAL/NEWAL_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Nano_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Nano/Nano_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Nilait_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Nilait/Nilait_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_PANAVOX_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "PANAVOX/PANAVOX_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_PROFILO_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "PROFILO/PROFILO_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Qilive_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Qilive/Qilive_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_RANCON_4K_ATV5.img",
+        "status": "test_failed",
+        "fingerprint": "RANCON/RANCON_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_SALORA_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "SALORA/SALORA_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_SANSUI_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "SANSUI/SANSUI_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_SANSUI_4K_ATV5E.img",
+        "status": "completed",
+        "fingerprint": "SANSUI/SANSUI_4K_ATV5E/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_SHARP_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "SHARP/SHARP_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_SHARP_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "SHARP/SHARP_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_SHOWNIC_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "SHOWNIC/SHOWNIC_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_SMARTTECH_4K_ATV5_1.img",
+        "status": "completed",
+        "fingerprint": "Smarttech/SMARTTECH_4K_ATV5_1/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_STREAM_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "STREAM/STREAM_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_StarSat_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "StarSat/StarSat_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_TOKYO_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "TOKYO/TOKYO_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Tesla_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Tesla/Tesla_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Tesla_4K_ATV5S.img",
+        "status": "completed",
+        "fingerprint": "Tesla/Tesla_4K_ATV5S/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Theros_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Theros/Theros_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_Thomson_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Thomson/Thomson_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_Turbo-X_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "Turbo-X/Turbo-X_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_VEGA_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "VEGA/VEGA_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_VG_4K_ATV5.img",
+        "status": "pending",
+        "fingerprint": null,
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        },
+        "last_error": "Unable to detect a USB device with any configured usb start port: 0, 1, 2, 3"
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_VISION_4K_ATV5.img",
+        "status": "completed",
+        "fingerprint": "VISION/VISION_4K_ATV5/sepolia:14/UKN7.260716.099/17052260:user/release-keys",
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_WIDEVU_4K_ATV5.img",
+        "status": "pending",
+        "fingerprint": null,
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_XENON_4K_ATV5.img",
+        "status": "pending",
+        "fingerprint": null,
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        },
+        "last_error": "Unable to detect a USB device with any configured usb start port: 0, 1, 2, 3"
+      }
+    ],
+    [
+      {
+        "device": "tv-1",
+        "image": "oem_eSTAR_4K_ATV5.img",
+        "status": "pending",
+        "fingerprint": null,
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      },
+      {
+        "device": "tv-2",
+        "image": "oem_medion_4K_ATV5.img",
+        "status": "pending",
+        "fingerprint": null,
+        "image_signature": {
+          "size": 10485760,
+          "mtime_ns": 1230768000000000000
+        }
+      }
+    ]
+  ]
+}
