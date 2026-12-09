@@ -1,18 +1,17 @@
+import datetime
 import os.path
-import random
-import re
 import shutil
 import time
 import zipfile
 from pathlib import Path
 
 from DrissionPage import Chromium, ChromiumOptions
-import datetime
+
 import createjson
 import listenerthread
 
 co = ChromiumOptions()
-co.set_user_data_path('C:\selenium\AutomationProfile\Profile 2')
+co.set_user_data_path('C:\\Users\\023617\AppData\Local\Google\Chrome\\User Data\Profile 1')
 # co.set_user_data_path('C:\Users\啊实打实阿斯顿\AppData\Local\Google\Chrome\User Data')
 co.set_local_port(9333)
 co.set_load_mode('none')
@@ -29,11 +28,11 @@ def click_and_upload_zip(tab, file_list):
     :param file_list: 接收一个list，该list包含需要上传的zip的路径
     :return:
     """
-    ele_upload = tab("@aria-labelledby=file-upload-instructions")
-    ele_upload.wait.clickable(timeout=240)
+    ele_upload = tab("xpath://div[contains(@class,'upload-area-container')]//input[@type='file' and @name='Filedata']")
+    ele_upload.wait.existed(timeout=240)
     ele_upload.click.to_upload(file_list)
-    ele_submit = tab(".uploader-button-row").child("t:button")
-    ele_submit.wait.clickable()
+    ele_submit = tab("t:button@@aria-label=Submit report")
+    ele_submit.wait.clickable(timeout=240)
     ele_submit.click()
     file_list.clear()
 
@@ -47,10 +46,9 @@ def click_and_upload_bts(tab, thread, file_list):
     :return:
     """
     tab.get("https://partner.android.com/firmwares/upload")
-    time.sleep(1)
+    time.sleep(5)
     input_button = tab("tag:input@@name=filefield")
     input_button.click.to_upload(file_list)
-    time.sleep(2)
     upload_button = tab("@data-test-id=auto-submit-all-button")
     upload_button.wait.has_rect()
     upload_button.click()
@@ -58,6 +56,8 @@ def click_and_upload_bts(tab, thread, file_list):
     for upload_info in info_list:
         ele_per = upload_info.ele("@class=mdc-linear-progress__bar mdc-linear-progress__primary-bar").wait.displayed()
         thread.start_listener(ele_per)
+
+    time.sleep(5)
     file_list.clear()
 
 
@@ -73,7 +73,7 @@ def get_fingerpint():
     for row in oem_list:
         date = row.eles("t:mat-cell")[11].text
         create_date = datetime.date.today() - datetime.date.fromisoformat(date)
-        if not (int(create_date.days) >= 2):
+        if not (int(create_date.days) >= 1):
             fingerprint = row.eles("t:mat-cell")[4].text
             fingerprint = fingerprint.replace("/", "~").replace(":", "~")
             finger_list.append([date, fingerprint])
@@ -125,7 +125,6 @@ def upload_bts2APA(file_path):
             count += 1
         if len(files) - (3 * count) < 3 and len(file_list) == remainder:
             click_and_upload_bts(tab, thread, file_list)
-        time.sleep(2)
 
 
 def cp_json2zip():
@@ -133,7 +132,7 @@ def cp_json2zip():
     upload_SingleTest() 在该函数中将file_path路径下路的各个json文件复制到GTS 压缩包内，
     :return:
     """
-    file_path = "D:\singletest\SingleTest"
+    file_path = "D:\Android\SingleTest"
     tmp_file, tmp_json = None, None
     # 获取file_path路径下的所有文件
     path = Path(file_path)
@@ -158,7 +157,7 @@ def upload_zip2APA(file_path):
     :return:
     """
     tab = borwser.latest_tab
-    tab.get("https://partner.android.com/approvals/upload-report")
+    tab.get("https://partner.android.com/approvals/report-uploader")
     count = 0
     file_list = []
     # 遍历file_path路径下所有文件
@@ -184,12 +183,52 @@ def upload_zip2APA(file_path):
             click_and_upload_zip(tab, file_list)
 
 
+def upload_zip2APA_wp(file_path):
+    """
+    使用 Playwright 打开 APA Report Uploader 页面，定位上传区域并上传 zip 文件。
+    当前仅负责轮询上传文件，不检查上传完成状态，也不执行提交。
+    :param file_path: 需要上传到 APA 系统上的文件路径
+    :return:
+    """
+    from playwright.sync_api import sync_playwright
+    path = Path(file_path)
+    files = (item for first_level in path.iterdir()
+             if first_level.is_dir()
+             for item in first_level.iterdir())
+    zip_files = [str(file) for file in files if file.suffix.lower() == ".zip"]
+    if not zip_files:
+        print("未找到需要上传的 zip 文件。")
+        return
+
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp("http://127.0.0.1:9333")
+        context = browser.contexts[0]
+        page = context.pages[0] if context.pages else context.new_page()
+        page.goto("https://partner.android.com/approvals/report-uploader", wait_until="domcontentloaded")
+        upload_section = page.locator(
+            "xpath=//div[contains(@class,'cell') and contains(@class,'half')][.//h2[normalize-space()='Report file upload']]"
+        ).first
+        upload_section.wait_for(state="visible", timeout=240000)
+
+        upload_dropzone = upload_section.locator("div.xap-uploader-dropzone.upload-area").first
+        upload_dropzone.wait_for(state="visible", timeout=240000)
+
+        file_input = upload_section.locator("input[type='file'][name='Filedata']").first
+        file_input.wait_for(state="attached", timeout=240000)
+
+        for index in range(0, len(zip_files), 8):
+            batch_files = zip_files[index:index + 8]
+            file_input.set_input_files(batch_files)
+            print(f"第 {index // 8 + 1} 批文件已加入上传队列，数量: {len(batch_files)}")
+            page.wait_for_timeout(3000)
+
+
 def compare_diff4zip():
     """
     该函数用于获取在upload_zip2APA()函数上传到APA系统时上传失败的oem名单
     :return:
     """
-    file_path = "D:\singletest\SingleTest"
+    file_path = "D:\SingleTest"
     finger_list = [finger[1].split("~")[1] for finger in get_fingerpint()]
     for file in os.listdir(file_path):
         name = file.removesuffix(".img").removeprefix("oem_")
@@ -199,8 +238,8 @@ def compare_diff4zip():
 
 if __name__ == '__main__':
     #自动生成json文件
-    path = "D:\singletest\signed-SMARTTECH_2K_ATV3-target_files-13720837"
-    createjson.auto_create_json(path)
+    path = "D:\Android\signed-SMARTTECH_4K_ATV5-target_files-16397043"
+    # createjson.auto_create_json(path)
 
     # 批量生成BTS包
     # finger_list = get_fingerpint()
@@ -209,4 +248,9 @@ if __name__ == '__main__':
 
     # 上传SingleTest
     cp_json2zip()
-    upload_zip2APA("D:\singletest\SingleTest")
+    # upload_zip2APA_wp("D:\Android\SingleTest")
+    # tab = borwser.latest_tab
+    # tab.get("https://partner.android.com/approvals/report-uploader")
+    # click_and_upload_zip(tab, "D:\singletest\SingleTest")
+    # 上传Single Test有时会因为网络问题少上传，该函数用于找出哪些是未上传的，之后手动上传
+    # compare_diff4zip()
