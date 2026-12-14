@@ -25,7 +25,7 @@ import time
 import zipfile
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
@@ -267,6 +267,13 @@ def load_config(path: Path) -> dict[str, Any]:
                 section["directory"] = str(_path(section["directory"], base))
             if section.get("results_dir"):
                 section["results_dir"] = str(_path(section["results_dir"], base))
+            if section_name == "gts" and section.get("r2") is not None:
+                r2_section = section["r2"]
+                if not isinstance(r2_section, dict):
+                    raise ValueError("Configuration section 'gts.r2' must be an object")
+                for key in ("directory", "results_dir"):
+                    if r2_section.get(key):
+                        r2_section[key] = str(_path(r2_section[key], base))
             if section_name == "gts" and section.get("ape_api_key"):
                 section["ape_api_key"] = str(_path(section["ape_api_key"], base))
         if section_name == "run" and section.get("failed_images_file"):
@@ -323,6 +330,33 @@ def suite_config(config: dict[str, Any], name: str) -> SuiteConfig:
         result_zip_glob=str(section.get("result_zip_glob", "*.zip")),
         result_timeout=_float(section, "result_timeout", 300),
         result_stability_seconds=_float(section, "result_stability_seconds", 2),
+    )
+
+
+def gts_r2_suite_config(config: dict[str, Any]) -> SuiteConfig:
+    gts_r2 = config.get("gts", {}).get("r2")
+    if not isinstance(gts_r2, dict):
+        raise ValueError("Missing GTS R2 configuration section 'gts.r2'")
+    missing = [key for key in ("directory", "results_dir") if not gts_r2.get(key)]
+    if missing:
+        raise ValueError(f"Missing GTS R2 configuration values: {', '.join(missing)}")
+    gts_r3 = suite_config(config, "gts")
+    return replace(
+        gts_r3,
+        name="gts",
+        directory=Path(gts_r2["directory"]),
+        results_dir=Path(gts_r2["results_dir"]),
+        console=str(gts_r2.get("console", gts_r3.console)),
+        command=str(gts_r2.get("command", gts_r3.command)),
+        prompt_regex=str(gts_r2.get("prompt_regex", gts_r3.prompt_regex)),
+        startup_timeout=_float(gts_r2, "startup_timeout", gts_r3.startup_timeout),
+        command_timeout=_float(gts_r2, "command_timeout", gts_r3.command_timeout),
+        result_timeout=_float(gts_r2, "result_timeout", gts_r3.result_timeout),
+        result_stability_seconds=_float(
+            gts_r2,
+            "result_stability_seconds",
+            gts_r3.result_stability_seconds,
+        ),
     )
 
 
@@ -530,6 +564,80 @@ def get_serial_fingerprint(config: dict[str, Any]) -> str:
                     return fingerprint
                 raise ValueError(f"Serial getprop output did not contain ro.build.fingerprint: {_output_tail(output)}")
     raise TimeoutError(f"Timed out reading ro.build.fingerprint from serial port {port}")
+
+
+def _normalize_fingerprint(value: str) -> str:
+    return value.strip().strip("[]").strip()
+
+
+def _auto_pair_device_adb_serials(
+    devices: list[tuple[str, dict[str, Any]]],
+) -> list[tuple[str, dict[str, Any]]]:
+    """Match each configured serial port to its ADB device by build fingerprint."""
+    if len(devices) < 2:
+        return devices
+
+    serial_fingerprints: dict[str, str] = {}
+    for device_name, settings in devices:
+        fingerprint = _normalize_fingerprint(get_serial_fingerprint(settings))
+        if not fingerprint:
+            raise RuntimeError(f"Serial port for device {device_name} returned an empty fingerprint")
+        if fingerprint in serial_fingerprints.values():
+            other = next(name for name, value in serial_fingerprints.items() if value == fingerprint)
+            raise RuntimeError(
+                "Cannot automatically pair devices because serial ports "
+                f"{other!r} and {device_name!r} report the same fingerprint: {fingerprint}"
+            )
+        serial_fingerprints[device_name] = fingerprint
+        LOGGER.info("Auto pairing: %s reports fingerprint=%s", device_name, fingerprint)
+
+    adb_fingerprints: dict[str, str] = {}
+    for _, settings in devices:
+        adb_serial = str(settings.get("device", {}).get("adb_serial", "")).strip()
+        result = adb_run(["shell", "getprop", "ro.build.fingerprint"], adb_serial, 20)
+        if result.returncode != 0:
+            raise RuntimeError(
+                f"Unable to read fingerprint from configured ADB device {adb_serial!r}: "
+                f"{_output_tail(result.stdout)}"
+            )
+        fingerprint = _normalize_fingerprint(result.stdout)
+        if not fingerprint:
+            raise RuntimeError(f"ADB device {adb_serial!r} returned an empty fingerprint")
+        if fingerprint in adb_fingerprints.values():
+            other = next(serial for serial, value in adb_fingerprints.items() if value == fingerprint)
+            raise RuntimeError(
+                "Cannot automatically pair devices because ADB devices "
+                f"{other!r} and {adb_serial!r} report the same fingerprint: {fingerprint}"
+            )
+        adb_fingerprints[adb_serial] = fingerprint
+        LOGGER.info("Auto pairing: ADB %s reports fingerprint=%s", adb_serial, fingerprint)
+
+    paired: list[tuple[str, dict[str, Any]]] = []
+    used_adb_serials: set[str] = set()
+    for device_name, settings in devices:
+        serial_fingerprint = serial_fingerprints[device_name]
+        matches = [serial for serial, fingerprint in adb_fingerprints.items() if fingerprint == serial_fingerprint]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Cannot pair serial port for device {device_name!r}. "
+                f"Serial fingerprint={serial_fingerprint!r}, matching ADB devices={matches!r}"
+            )
+        adb_serial = matches[0]
+        if adb_serial in used_adb_serials:
+            raise RuntimeError(f"ADB device {adb_serial!r} was matched to more than one serial port")
+        used_adb_serials.add(adb_serial)
+        effective = copy.deepcopy(settings)
+        effective.setdefault("device", {})["adb_serial"] = adb_serial
+        configured = str(settings.get("device", {}).get("adb_serial", "")).strip()
+        if configured != adb_serial:
+            LOGGER.warning(
+                "Auto pairing corrected %s ADB serial from %s to %s",
+                device_name,
+                configured or "<empty>",
+                adb_serial,
+            )
+        paired.append((device_name, effective))
+    return paired
 
 
 def get_device_ref(config: dict[str, Any]) -> str:
@@ -1532,7 +1640,6 @@ def run_gts(
     image_name: str,
     expected_fingerprint: str,
 ) -> GtsRunResult:
-    gts = suite_config(config, "gts")
     gts_section = config["gts"]
     api_key = str(gts_section.get("ape_api_key", "")).strip()
     if not api_key:
@@ -1540,59 +1647,133 @@ def run_gts(
     if not Path(api_key).is_file():
         raise FileNotFoundError(f"GTS APE API key does not exist: {api_key}")
 
-    # Keep ATS disabled for GTS as well, while supplying its API key.
     env = {"USE_ATS": "false", "APE_API_KEY": api_key}
     max_retries = int(config.get("run", {}).get("max_retries", 5))
     adb_serial = str(config.get("device", {}).get("adb_serial", ""))
-    command = _command_for_device(gts.command, adb_serial)
-    LOGGER.info("Starting GTS test: %s (max_retries=%d)", command, max_retries)
-    with TradefedConsole(gts, env) as console:
-        attempt = 0
-        artifact = run_and_wait_for_report(console, gts, command, adb_serial, expected_fingerprint)
-        session = latest_gts_session(console, "initial GTS", adb_serial, artifact.archive.stem)
-        _log_result(artifact, session)
+    r2_suite = gts_r2_suite_config(config)
+    r3_suite = suite_config(config, "gts")
+    r2_command = _command_for_device(r2_suite.command, adb_serial)
+    LOGGER.info(
+        "Starting GTS R2 test: %s (max_retries=%d)",
+        r2_command,
+        max_retries,
+    )
 
-        if session.failed >= 31:
+    with TradefedConsole(r2_suite, env) as r2_console:
+        r2_artifact = run_and_wait_for_report(
+            r2_console, r2_suite, r2_command, adb_serial, expected_fingerprint
+        )
+        r2_session = latest_gts_session(
+            r2_console, "initial GTS R2", adb_serial, r2_artifact.archive.stem
+        )
+        _log_result(r2_artifact, r2_session, suite_name="GTS R2")
+
+        if r2_session.failed >= 31:
             edi_command = str(gts_section.get("edi_command", "run gts -m GtsEdiHostTestCases"))
             LOGGER.warning(
-                "Initial GTS session has %d failures (>=31); running EDI suite: %s",
-                session.failed,
-                edi_command,
+                "Initial GTS R2 session has %d failures (>=31); running EDI suite before retrying",
+                r2_session.failed,
             )
-            artifact = run_and_wait_for_report(
-                console, gts, _command_for_device(edi_command, adb_serial),
-                adb_serial, expected_fingerprint,
-            )
-            LOGGER.info(
-                "EDI suite completed for %s: Tests Failed=%d; retries are skipped for this branch",
-                image_name,
-                artifact.failed_count,
+            run_and_wait_for_report(
+                r2_console,
+                r2_suite,
+                _command_for_device(edi_command, adb_serial),
+                adb_serial,
+                expected_fingerprint,
             )
             high_failure_file = Path(__file__).resolve().parent / "logs" / "high_fail_images.txt"
             record_failed_image(high_failure_file, image_name)
-            return GtsRunResult(passed=False, high_failure_skipped_retry=True, artifact=artifact)
 
-        while session.failed >= 1 and attempt < max_retries:
+        attempt = 0
+        while (
+            r2_artifact.failed_count >= 1
+            or r2_session.failed >= 1
+            or not session_modules_complete(r2_session)
+        ) and attempt < max_retries:
             attempt += 1
             LOGGER.warning(
-                "GTS image result has %d failed test(s); retry %d/%d using session %d",
-                session.failed,
+                "GTS R2 has failed=%d HTML_failed=%d modules=%s; retry %d/%d using session %d",
+                r2_session.failed,
+                r2_artifact.failed_count,
+                r2_session.modules,
                 attempt,
                 max_retries,
-                session.session_id,
+                r2_session.session_id,
             )
-            retry_command = _command_for_device(f"run retry -r {session.session_id}", adb_serial)
-            artifact = run_and_wait_for_report(
-                console, gts, retry_command, adb_serial, expected_fingerprint,
+            retry_command = _command_for_device(
+                f"run retry -r {r2_session.session_id}", adb_serial
             )
-            session = latest_gts_session(console, "GTS retry", adb_serial, artifact.archive.stem)
-            _log_result(artifact, session)
+            r2_artifact = run_and_wait_for_report(
+                r2_console, r2_suite, retry_command, adb_serial, expected_fingerprint
+            )
+            r2_session = latest_gts_session(
+                r2_console, "GTS R2 retry", adb_serial, r2_artifact.archive.stem
+            )
+            _log_result(r2_artifact, r2_session, suite_name="GTS R2")
 
-        if session.failed >= 1:
-            LOGGER.error("GTS still has %d failed test(s) after %d retry(s)", session.failed, attempt)
-            return GtsRunResult(passed=False, artifact=artifact)
-        LOGGER.info("GTS passed after %d retry(s)", attempt)
-        return GtsRunResult(passed=True, artifact=artifact)
+    if (
+        r2_artifact.failed_count >= 1
+        or r2_session.failed >= 1
+        or not session_modules_complete(r2_session)
+    ):
+        LOGGER.error(
+            "GTS R2 did not pass after %d retry(s); skipping R3 retry",
+            attempt,
+        )
+        return GtsRunResult(passed=False)
+
+    if r3_suite.results_dir is None:
+        raise ValueError("GTS R3 results_dir is required")
+    source_result_dir = r2_artifact.archive.with_suffix("")
+    copied_result_dir = r3_suite.results_dir / source_result_dir.name
+    if not source_result_dir.is_dir():
+        raise FileNotFoundError(f"GTS R2 result directory does not exist: {source_result_dir}")
+    if copied_result_dir.exists():
+        raise FileExistsError(
+            f"Cannot copy GTS R2 results because the R3 result directory already exists: {copied_result_dir}"
+        )
+    shutil.copytree(source_result_dir, copied_result_dir, copy_function=shutil.copy2)
+    LOGGER.info(
+        "Copied complete GTS R2 result directory to R3 for metadata refresh: %s -> %s",
+        source_result_dir,
+        copied_result_dir,
+    )
+
+    with TradefedConsole(r3_suite, env) as r3_console:
+        copied_session = latest_gts_session(
+            r3_console,
+            "copied GTS R2 source in R3",
+            adb_serial,
+            copied_result_dir.name,
+        )
+        retry_command = _command_for_device(
+            f"run retry -r {copied_session.session_id}", adb_serial
+        )
+        LOGGER.info(
+            "Refreshing GTS report metadata with R3 retry: source_session=%d result=%s",
+            copied_session.session_id,
+            copied_result_dir.name,
+        )
+        r3_artifact = run_and_wait_for_report(
+            r3_console, r3_suite, retry_command, adb_serial, expected_fingerprint
+        )
+        r3_session = latest_gts_session(
+            r3_console, "GTS R3 metadata retry", adb_serial, r3_artifact.archive.stem
+        )
+        _log_result(r3_artifact, r3_session, suite_name="GTS R3")
+
+    passed = (
+        r3_artifact.failed_count == 0
+        and r3_session.failed == 0
+        and session_modules_complete(r3_session)
+    )
+    LOGGER.info(
+        "GTS R3 metadata retry finished for %s: passed=%s archive=%s",
+        image_name,
+        passed,
+        r3_artifact.archive,
+    )
+    return GtsRunResult(passed=passed, artifact=r3_artifact)
 
 
 def latest_gts_session(
@@ -2283,6 +2464,8 @@ def run(config_path: Path, selected_image: Optional[str] = None, dry_run: bool =
         return _run_device_images(config, names, dry_run)
 
     devices, rounds = _multi_device_configs(config)
+    if not dry_run:
+        devices = _auto_pair_device_adb_serials(devices)
     if selected_image:
         all_images = {image for batch in rounds for _, image in batch}
         if selected_image not in all_images:

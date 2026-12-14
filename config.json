@@ -20,21 +20,21 @@
     "usb_device_detection_regex": "(?i)\\b1\\s+USB\\s+Device\\(s\\)\\s+found\\b"
   },
   "cts": {
-    "directory": "/home/cx-13/Desktop/XTS-R/CTS/android-cts-14_r13-linux_x86-arm/android-cts/tools",
+    "directory": "/home/cx-13/Desktop/XTS-R/CTS/android-cts-14_r14-linux_x86-arm/android-cts/tools",
     "console": "bash ./cts-tradefed",
     "command": "run cts -m CtsAbiOverrideHostTestCases -t android.abioverride.cts.AbiOverrideTest",
     "prompt_regex": "(?m)cts-tf\\s*>\\s*",
     "startup_timeout": 120,
     "command_timeout": 86400,
     "wait_for_result": true,
-    "results_dir": "/home/cx-13/Desktop/XTS-R/CTS/android-cts-14_r13-linux_x86-arm/android-cts/results",
+    "results_dir": "/home/cx-13/Desktop/XTS-R/CTS/android-cts-14_r14-linux_x86-arm/android-cts/results",
     "result_html_name": "test_result_failures_suite.html",
     "result_zip_glob": "*.zip",
     "result_timeout": 300,
     "result_stability_seconds": 2
   },
   "gts": {
-    "directory": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R2(14-17)-15985168/android-gts/tools",
+    "directory": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R3(14-17)-16477359/android-gts/tools",
     "console": "bash ./gts-tradefed",
     "command": "run gts-variant",
     "prompt_regex": "(?m)gts-tf\\s*>\\s*",
@@ -42,11 +42,15 @@
     "command_timeout": 86400,
     "wait_for_result": true,
     "ape_api_key": "/home/cx-13/Desktop/XTS-R/GTS/gts-expressluck-tv.json",
-    "results_dir": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R2(14-17)-15985168/android-gts/results",
+    "results_dir": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R3(14-17)-16477359/android-gts/results",
     "result_html_name": "test_result_failures_suite.html",
     "result_zip_glob": "*.zip",
     "result_timeout": 300,
-    "result_stability_seconds": 2
+    "result_stability_seconds": 2,
+    "r2": {
+      "directory": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R2(14-17)-15985168/android-gts/tools",
+      "results_dir": "/home/cx-13/Desktop/XTS-R/GTS/android-gts-14-R2(14-17)-15985168/android-gts/results"
+    }
   },
   "run": {
     "max_retries": 5,
@@ -69,8 +73,8 @@
         "mboot_prompt_regex": "(?m)^\\s*<<\\s*[^<>\\r\\n]+\\s*>>\\s*#\\s*$"
       },
       "device": {
-        "adb_serial": "F32E2D96D7EF08008C04",
-        "ref_override": "Ref5_4K",
+        "adb_serial": "2E0K201KEE",
+        "ref_override": "Ref5_2K",
         "boot_timeout": 300,
         "boot_poll_interval": 5,
         "home_page": [
@@ -93,8 +97,8 @@
         "mboot_prompt_regex": "(?m)^[^\\r\\n]*#\\s*$"
       },
       "device": {
-        "adb_serial": "5T9RT8Y951",
-        "ref_override": "Ref5_4K",
+        "adb_serial": "ZZCHEN0289",
+        "ref_override": "Ref5_2K",
         "boot_timeout": 300,
         "boot_poll_interval": 5,
         "home_page": [
